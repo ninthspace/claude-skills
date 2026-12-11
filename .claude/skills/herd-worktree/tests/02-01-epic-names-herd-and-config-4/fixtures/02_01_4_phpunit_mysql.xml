@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <php>
+        <ini name="memory_limit" value="512M"/>
+        <ini name="DB_DATABASE" value="ankor_testing"/>
+        <env name="APP_ENV" value="testing"/>
+        <env value="ankor_testing" name="DB_DATABASE"/>
+        <env name='DB_CONNECTION' value='mysql'/>
+        <env name="APP_URL" value='http://ankor.test' force="true"/>
+        <server value="Ankor" name="APP_NAME" />
+        <env name="CACHE_PREFIX"    value="ankor_cache_"/>
+        <env name="DB_PREFIX" value="ank_"/>
+        <env name="ADMIN_ROUTE_PREFIX" value="admin"/>
+    </php>
+</phpunit>

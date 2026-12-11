@@ -1,0 +1,15 @@
+# Solo: the processes this app runs while it is being worked on.
+name: ankor
+
+processes:
+  app:
+    name: ankor
+    command: php artisan serve --port=8000
+  vite:
+    command: npm run dev
+    name: vite
+  queue:
+    command: php artisan queue:listen --tries=1
+  logs:
+    name: ankor logs
+    command: tail -f storage/logs/laravel.log

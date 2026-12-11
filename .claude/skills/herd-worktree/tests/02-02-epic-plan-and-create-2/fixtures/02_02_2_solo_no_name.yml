@@ -1,0 +1,8 @@
+# Solo: no top-level name; each process names itself.
+processes:
+  app:
+    name: ankor
+    command: php artisan serve --port=8000
+  vite:
+    name: vite
+    command: npm run dev
