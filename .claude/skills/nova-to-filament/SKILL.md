@@ -1,6 +1,6 @@
 ---
 name: nova-to-filament
-description: Analyse an existing Laravel Nova application and its customisations against a fixed taxonomy of Nova primitives, then emit a cpm-compliant migration spec that maps every Nova primitive one-to-one onto a specified FilamentPHP version. Use when asked to "migrate Nova to Filament", "convert a Nova admin to Filament", "plan a Nova to Filament migration", "audit a Nova installation for Filament", or "produce a Nova to Filament migration spec" — or when starting the migration-planning phase for a Laravel app moving off Nova. Produces a docs/specifications spec (feeding /cpm:epics) built from a reconciliation ledger that accounts for every Resource, field, action, filter, lens, metric, dashboard, card, tool, policy and relationship. Do NOT use to perform the migration or write Filament code (that is downstream execution via /cpm:do), and not for non-Nova admin panels (Backpack, etc.).
+description: Analyse an existing Laravel Nova application and its customisations against a fixed taxonomy of Nova primitives, then emit a cpm-compliant migration spec that maps every Nova primitive one-to-one onto a specified FilamentPHP version. Use when asked to "migrate Nova to Filament", "convert a Nova admin to Filament", "plan a Nova to Filament migration", "audit a Nova installation for Filament", or "produce a Nova to Filament migration spec" — or when starting the migration-planning phase for a Laravel app moving off Nova. Produces a docs/specifications spec (feeding /cpm-next:plan) built from a reconciliation ledger that accounts for every Resource, field, action, filter, lens, metric, dashboard, card, tool, policy and relationship. Do NOT use to perform the migration or write Filament code (that is downstream execution via /cpm-next:do), and not for non-Nova admin panels (Backpack, etc.).
 ---
 
 # Nova → Filament Migration Spec
@@ -8,7 +8,7 @@ description: Analyse an existing Laravel Nova application and its customisations
 Audit an existing Laravel Nova application — including all of its customisation — against a fixed
 taxonomy of Nova primitives, reconcile every audited item into a hard-gated ledger, and emit a
 **cpm-compliant migration specification** that maps every Nova primitive one-to-one onto a specified
-FilamentPHP version. The emitted spec feeds `/cpm:epics`, so the migration plan downstream is only as
+FilamentPHP version. The emitted spec feeds `/cpm-next:plan`, so the migration plan downstream is only as
 complete as this skill's audit.
 
 This skill is structurally a sibling of `solid-spec`: it does an analytical sweep of the codebase
@@ -45,7 +45,7 @@ The skill runs as a fixed pipeline. Each phase is documented in its own section 
    unresolved.
 6. **Emit** — write the cpm-compliant spec (following `references/spec-template.md` exactly) plus the
    coverage manifest, version-stamped, with the reconciliation ledger doubling as the Acceptance
-   Criteria Coverage table and a migration sequencing hint for downstream `/cpm:epics`.
+   Criteria Coverage table and a migration sequencing hint for downstream `/cpm-next:plan`.
 
 > **Read-only against the target.** Every phase that touches the target Nova codebase is read-only —
 > reads, greps, and `composer.lock`/`vendor` inspection only. The skill's only writes are the emitted
@@ -240,11 +240,11 @@ A field that *looks* like a `direct` `Text → TextInput` but carries a `resolve
 reconciliation already flagged as behaviour-changing (or `[rebuild]`), never as a bare `direct` candidate.
 Capturing the behaviour here is what makes the downstream gate honest.
 
-### Scale & context safety: fan out the audit
+### Scale & context safety
 
 A real Nova app can have hundreds of resources and thousands of fields. Reading all of them into a single
-context window will overflow it and degrade the audit. The audit is therefore **fanned out**, not read
-linearly:
+context window will overflow it and degrade the audit. When the census shows more than you can read in
+this context, split the reads across sub-agents; read a small app directly. When you split:
 
 - **Delegate per unit of work.** After the census identifies the instances, dispatch the
   implementation-depth reads as parallel sub-agents — the natural unit is *one resource* (its fields,
@@ -421,18 +421,17 @@ blocked spec, by design: the gate would rather stop and ask than emit a plan wit
 ## Emit: write the cpm-compliant migration spec
 
 Only after the reconciliation gate passes, write the output. The emitted spec is the skill's product; it
-must slot into the cpm pipeline so `/cpm:epics` can break it down without special-casing.
+must slot into the cpm pipeline so `/cpm-next:plan` can break it down without special-casing.
 
 ### Follow the bundled template — do not fork the contract
 
 Build the spec to `references/spec-template.md` **exactly**: the section headings, MoSCoW labels, `R{N}`
 requirement labelling, tag vocabulary, and Acceptance Criteria Coverage columns are the cpm contract
-(the same one `cpm:spec` and `solid-spec` emit). This skill adds only three things, all already in the
+(the same one `solid-spec` emits). This skill adds only three things, all already in the
 template: the version-stamped header lines, the `[rebuild]` tag in the tag vocabulary, and the trailing
 **Disposition** column that makes the coverage table *be* the reconciliation ledger. Do not paraphrase
 the contract prose and do not invent a bespoke migration-report format — a fork breaks the downstream
-handoff. If in doubt about the current canonical structure, cross-check against `/cpm:templates preview
-spec`; the bundled template mirrors it.
+handoff.
 
 ### One functional requirement per Nova primitive
 
@@ -479,7 +478,7 @@ plan to the exact `{Nova version} → {Filament version}` pairing the audit and 
 
 Write the spec to `docs/specifications/{nn}-spec-{slug}.md` in the target project, with `{nn}` assigned
 by the standard numbering rule and `{slug}` derived from the panel/app name. This is the same location
-and naming `cpm:spec` uses, so the pipeline picks it up transparently.
+and naming `cpm-next:plan` uses, so the pipeline picks it up transparently.
 
 ### The coverage manifest (proves the audit missed nothing)
 
@@ -518,7 +517,7 @@ The emitted spec is a set of one-to-one requirements, but the order they are *ex
 Filament resource that a relationship points at should exist before the resource that references it, or
 the downstream build has nothing to wire to. So the Emit phase includes a **migration sequencing hint** —
 a proposed order — in the spec's **Migration Sequencing** subsection (see `references/spec-template.md`),
-so downstream `/cpm:epics` inherits a sensible sequence instead of guessing one.
+so downstream `/cpm-next:plan` inherits a sensible sequence instead of guessing one.
 
 **Derive the order from the relationship graph captured in the audit.** The Relationships category
 (taxonomy §9) already recorded, per resource, its `BelongsTo`/`HasMany`/`BelongsToMany`/`MorphTo` edges.

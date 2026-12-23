@@ -6,6 +6,11 @@ All notable changes to `claude-skills` are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-12-23
+
+Adds `natural-voice` (which replaces `de-ai-copy`) and `herd-worktree`, and applies a prompt audit
+for Claude Opus 5.6 to six skills and the Terse output style.
+
 ### Added
 
 - **`natural-voice`** skill — writes, edits and audits text so it reads as written by a
@@ -13,6 +18,9 @@ All notable changes to `claude-skills` are documented here. The format follows
   Imported from [hcastro/agent-artifacts](https://github.com/hcastro/agent-artifacts) at
   `421d297` (MIT). Modes: write, edit, audit (repository copy, report first) and adapt
   (build a profile from another writer's samples). Profiles are git-ignored.
+- **`herd-worktree`** skill — makes, lists and removes a working copy of a Laravel app served by
+  Laravel Herd, with its own directory, branch, URL, HTTPS certificate, databases and cache, Redis,
+  Horizon and session names.
 
 ### Changed
 
@@ -20,6 +28,13 @@ All notable changes to `claude-skills` are documented here. The format follows
   (`references/auditing.md`). One word list (`references/word-list.md`) serves every mode and
   profile. Em dashes: at most one per paragraph. In audit mode a project's own style guide
   overrides the profile.
+- `brief-to-mockups`, `nova-to-filament`, `solid-spec` and `explain-skill` name `/cpm-next:plan`
+  and `/cpm-next:do` in place of the withdrawn `/cpm:` commands.
+- `nova-to-filament` and `evolving-a-cloud-app` use subagents only when the app or the output is
+  large, instead of always.
+- `mockup-to-filament` states its `fi-*` extraction rule without capitals; the rule is unchanged.
+- The **Terse** output style asks for a few lines of prose instead of capping replies at six and
+  counting them, and allows the headings a skill's closing report requires.
 
 ### Removed
 

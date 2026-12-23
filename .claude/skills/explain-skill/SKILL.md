@@ -6,7 +6,7 @@ disable-model-invocation: true
 argument-hint: <skill-or-plugin> [more skills or plugins…]
 metadata:
   author: ninthspace
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Explain Skill
@@ -23,7 +23,7 @@ The frontmatter carries `disable-model-invocation: true`, so the harness admits 
 
 ## Step 1 — Resolve every named target
 
-The argument is a list, in any of the forms a user actually types: `laravel-dtos`, `/cpm:do`, `cpm` (the whole plugin), `code-review --fix` (strip the flag, explain the skill). Resolve each independently and keep the user's spelling for display.
+The argument is a list, in any of the forms a user actually types: `laravel-dtos`, `/cpm-next:do`, `cpm-next` (the whole plugin), `code-review --fix` (strip the flag, explain the skill). Resolve each independently and keep the user's spelling for display.
 
 Search in this order and stop at the first hit, noting **where** it was found — provenance goes on the page:
 
@@ -49,7 +49,7 @@ Read the whole `SKILL.md` — plus its `references/`, `assets/`, `scripts/`, and
 
 - **Identity** — `name`, the `description` verbatim (it is the trigger contract), version and author from `metadata`.
 - **Invocation surface** — `disable-model-invocation` / `user-invocable` (who may call it: user, model, both), `argument-hint`, `allowed-tools`, `context: fork` / `agent`, `model`. These are the badges at the top of a section.
-- **Arguments and options** — only invocation forms the file actually documents: `$ARGUMENTS` / `$1` placeholders, named modes and subcommands (`/cpm:retro learn`, `/cpm:retro retire`), flags (`--fix`, `--comment`), and effort or level words the body defines.
+- **Arguments and options** — only invocation forms the file actually documents: `$ARGUMENTS` / `$1` placeholders, named modes and subcommands (`/repo-audit audit`, `/repo-audit list`), flags (`--fix`, `--comment`), and effort or level words the body defines.
 - **Behaviour** — the step sequence in order; every **gate** where it stops and asks the user; every **refusal or guard** (a Step 0, a hard stop, a precondition); what it does when something is missing (its degradation paths).
 - **Outputs** — what it writes and *where*, with real path patterns (`docs/specifications/{nn}-spec-{slug}.md`), whether it publishes an artifact, and whether it edits files in place.
 - **Dependencies** — other skills it loads, sibling skills it routes to, tools or plugins it needs, install steps it assumes.
@@ -63,7 +63,7 @@ Every section needs one input and the output it produces. Prefer **real over ill
 1. **Look for genuine output first.** A skill that writes to `docs/` often has products sitting on disk from earlier runs, and this repo's own artefacts count. Excerpt one and cite its path — a real example is worth several invented ones.
 2. **Otherwise construct one, and label it.** Mark it **illustrative** in the page, not in a footnote. Keep it small, concrete, and in the domain the skill actually serves; a plausible fake beats a generic one, but an unlabelled fake is a defect.
 
-Show the input as the user would type it (`/explain-skill laravel-dtos cpm:do`), plus any prompt context needed for it to make sense.
+Show the input as the user would type it (`/explain-skill laravel-dtos cpm-next:do`), plus any prompt context needed for it to make sense.
 
 For the output, match the medium the skill really produces:
 

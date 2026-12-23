@@ -4,7 +4,7 @@ description: "Convention: `…-mockup(s)` produces a mockup; `mockup-to-…` con
 license: MIT
 metadata:
   author: ninthspace
-  version: "1.0"
+  version: "1.1"
   companion: references/mockup-to-filament-fidelity.md
 ---
 
@@ -56,7 +56,7 @@ A delivered mockup is the usual single-file showcase (screens behind a JS switch
 - **`fi-*`-tagged blocks** → a **native Filament construct**: a Resource (table + form), a custom Page, a Widget/dashboard, an Action/modal, a Notification. These are *configured*, and Filament owns their markup.
 - **`.mk-custom`-tagged blocks** → a **bespoke surface** with no native equivalent → a Livewire component mounted inside Filament chrome (Step 4).
 
-**Rule — classify before you build, and NEVER hand-extract a `fi-*` block.** A `fi-*` family is Filament's *own* markup; copying its classes into a Blade component forks Filament's grammar and guarantees drift the instant Filament updates. If a block is `fi-*` you configure the native construct and let Filament regenerate the markup — you do not lift its classes into a component. Hand-extraction of `fi-*` is prohibited; it is the exact bespoke-lane instinct this substrate inverts.
+**Rule — classify before you build, and never hand-extract a `fi-*` block.** A `fi-*` family is Filament's *own* markup; copying its classes into a Blade component forks Filament's grammar and guarantees drift the instant Filament updates. If a block is `fi-*` you configure the native construct and let Filament regenerate the markup — you do not lift its classes into a component. Hand-extraction of `fi-*` is prohibited; it is the exact bespoke-lane instinct this substrate inverts.
 
 **Done when**: every screen is mapped to a native Filament construct or an `mk-custom` surface; no `fi-*` block is slated for hand-extraction.
 

@@ -1,17 +1,17 @@
 ---
 name: solid-spec
-description: Survey PHP, Laravel, and JavaScript code (including JS embedded inside HTML/Blade templates) for SOLID violations, then write a cpm-compliant specification at docs/specifications/{nn}-spec-{slug}.md scoping the rework. Use whenever the user asks for a SOLID refactor spec, mentions god classes / fat controllers / switch-on-type / "this class does too much" / dependency injection cleanup / extract service / "make this testable", invokes /solid-spec, or wants a refactor plan that downstream cpm skills (epics, do, ralph) can pick up. Always activate when the user asks to "plan a SOLID refactor" or to "write a spec for refactoring X" — even when SOLID is implied rather than named, this is the right tool.
+description: Survey PHP, Laravel, and JavaScript code (including JS embedded inside HTML/Blade templates) for SOLID violations, then write a cpm-compliant specification at docs/specifications/{nn}-spec-{slug}.md scoping the rework. Use whenever the user asks for a SOLID refactor spec, mentions god classes / fat controllers / switch-on-type / "this class does too much" / dependency injection cleanup / extract service / "make this testable", invokes /solid-spec, or wants a refactor plan that downstream cpm-next skills (plan, do) can pick up. Always activate when the user asks to "plan a SOLID refactor" or to "write a spec for refactoring X" — even when SOLID is implied rather than named, this is the right tool.
 ---
 
 # SOLID Refactor Spec
 
-Sweep the codebase for SOLID violations across PHP, Laravel, and JavaScript (including JS embedded in `.html` and `.blade.php` files), then write a specification at `docs/specifications/{nn}-spec-{slug}.md` that downstream `cpm:epics` / `cpm:do` can execute.
+Sweep the codebase for SOLID violations across PHP, Laravel, and JavaScript (including JS embedded in `.html` and `.blade.php` files), then write a specification at `docs/specifications/{nn}-spec-{slug}.md` that downstream `cpm-next:plan` / `cpm-next:do` can execute.
 
-The output is a **cpm:spec compliant document** — not a free-form refactoring plan. Section headings, MoSCoW grouping, test tag vocabulary, and the Acceptance Criteria Coverage table are all fixed by the cpm contract. See `references/spec-template.md` for the exact structure to emit.
+The output is a **cpm-compliant document** — not a free-form refactoring plan. Section headings, MoSCoW grouping, test tag vocabulary, and the Acceptance Criteria Coverage table are all fixed by the cpm contract. See `references/spec-template.md` for the exact structure to emit.
 
 ## Why this skill exists
 
-`/cpm:spec` is conversation-driven and assumes the user already knows what they want built. SOLID refactors run the other way: the *code* tells you what's wrong, and the spec is the synthesis of those observations. This skill does the analytical sweep first (like `/cpm:audit`) and emits a spec directly so the cycle continues into `cpm:epics` without a second round of facilitation.
+`/cpm-next:plan` is conversation-driven and assumes the user already knows what they want built. SOLID refactors run the other way: the *code* tells you what's wrong, and the spec is the synthesis of those observations. This skill does the analytical sweep first and emits a spec directly so the cycle continues into `cpm-next:plan` for the epics, without a second round of facilitation.
 
 ## Input
 
@@ -74,11 +74,11 @@ Every finding records:
 - `file:line (symbol)` citation — `(symbol)` may be a class, function, Livewire component method, Alpine `x-data` block, or `<script>#N` for embedded blocks.
 - Which SOLID principle is violated.
 - A one-sentence diagnosis of what's wrong.
-- A scoped rewrite recommendation (extract X to Y, replace switch with strategy, inject Z, etc.) — **no full-rewrite phrasing**, the same rule cpm:audit uses.
+- A scoped rewrite recommendation (extract X to Y, replace switch with strategy, inject Z, etc.) — **no full-rewrite phrasing**.
 
 ### Step 3: Synthesis — findings → requirements
 
-Group related findings into spec **requirements**. A requirement is the unit `cpm:epics` consumes, so they should be:
+Group related findings into spec **requirements**. A requirement is the unit `cpm-next:plan` consumes, so they should be:
 
 - **Cohesive** — one requirement = one refactor that lands as one PR. Don't bundle "extract NoteFileCleaner" with "narrow $fillable" into one R; they're independent changes.
 - **Citable** — every requirement names the specific file(s) and symbol(s) it touches, drawn from the findings.
@@ -114,7 +114,7 @@ Default to automation — pick `[manual]` only when verification genuinely can't
 - DI cleanup (removing facades/`new` calls deep in business logic) → `[unit]` proving the collaborator can be substituted.
 - JS module extraction from a Blade `<script>` → `[feature]` (Pest browser) covering the user-visible behaviour the script powers, since JS-in-template is hard to unit-test.
 
-Surface any **test infrastructure gaps** the refactor surfaces — e.g. "no Pest browser test exists for the dashboard JS this story extracts; story includes scaffolding the first browser test". These become stories in `cpm:epics`.
+Surface any **test infrastructure gaps** the refactor surfaces — e.g. "no Pest browser test exists for the dashboard JS this story extracts; story includes scaffolding the first browser test". These become stories in `cpm-next:plan`.
 
 ### Step 6: Write the spec
 
@@ -131,14 +131,14 @@ Use the structure in `references/spec-template.md` exactly — section headings,
 
 After writing, render a short summary in the chat (title, requirement count, file list) and ask via `AskUserQuestion`: `Approve this spec?` with options `Approve` / `Request changes` / `Cancel and discard`.
 
-- **Approve** → suggest next steps: `/cpm:epics docs/specifications/{nn}-spec-{slug}.md` to break it down, or `/cpm:do` if the user wants to start straight from a single must-have.
+- **Approve** → suggest next steps: `/cpm-next:plan docs/specifications/{nn}-spec-{slug}.md` to break it down, or `/cpm-next:do` if the user wants to start straight from a single must-have.
 - **Request changes** → ask which section(s) to revise, edit in place, re-render the summary.
 - **Cancel and discard** → delete the spec file. Confirm before deleting.
 
 ## Guidelines
 
 - **Cite, don't quote.** Every finding has `file:line (symbol)`. Never paste large code blocks into the spec — the spec points at the code, the code stays the source of truth.
-- **No-rewrites rule** (inherited from `cpm:audit`). Recommendations describe scoped extractions and substitutions. The phrases "rewrite", "rebuild", "ground-up", "from scratch" are forbidden in the spec body. If something genuinely needs a rewrite, the spec captures the symptoms and stops there — that's a `/cpm:architect` conversation.
+- **No-rewrites rule**. Recommendations describe scoped extractions and substitutions. The phrases "rewrite", "rebuild", "ground-up", "from scratch" are forbidden in the spec body. If something genuinely needs a rewrite, the spec captures the symptoms and stops there — that's a `/cpm-next:plan` conversation.
 - **One refactor per requirement.** Resist the temptation to bundle "while we're in there". Each R should land as its own PR; bundling makes code review and rollback harder.
 - **Existing conventions win.** If the project already uses action classes for one-shots, propose action classes — don't invent service classes. The sweep should surface conventions before the synthesis phase relies on them.
 - **JS-in-template counts.** Inline `<script>` blocks, Alpine `x-data` blocks with multi-step logic, and event-handler attributes are all in scope. They're often the worst SOLID offenders precisely because they're "just a few lines of glue".

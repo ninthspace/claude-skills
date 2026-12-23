@@ -33,7 +33,7 @@ was implied.
 ./vendor/bin/cloud usage --detailed --json -n
 ```
 
-Delegate these to a subagent — the combined JSON is large and only the summary matters.
+When the combined JSON is large and only the summary matters, run these in a subagent; otherwise run them directly.
 
 Read the repository alongside it. `config/queue.php`, `config/database.php`,
 `config/filesystems.php`, and the environment's `QUEUE_CONNECTION`, `CACHE_STORE`,

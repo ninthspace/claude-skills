@@ -4,7 +4,7 @@ description: "Convention: `…-mockup(s)` produces a mockup; `mockup-to-…` con
 license: MIT
 metadata:
   author: ninthspace
-  version: "1.0"
+  version: "1.1"
   hard-dependency: frontend-design
   siblings: [mockup-to-blade, mockup-to-filament, filament-mockup]
   origin: a user registration system (worked example)
@@ -67,7 +67,7 @@ The phases run in this order; G0–G6 state which reorderings are defects:
 3.  Build the single-file HTML showcase from the locked tokens; screens as #screen-* + throwaway nav (G4, G5)
 4.  Coverage gate: FR→element audit across BOTH partitions; flag unmapped FRs and unbacked UI (G3, G6)
 5.  Self-critique per frontend-design (anti-default, signature earns its boldness, quality floor)
-6.  Handoff: position showcase + style guide for spec sign-off; write the managed pipeline block into the project CLAUDE.md so /cpm:epics front-loads the build foundation (`mockup-to-blade` for bespoke, `mockup-to-filament` for Filament)
+6.  Handoff: position showcase + style guide for spec sign-off; write the managed pipeline block into the project CLAUDE.md so /cpm-next:plan front-loads the build foundation (`mockup-to-blade` for bespoke, `mockup-to-filament` for Filament)
 ```
 
 ## The phase backbone (source of truth for execution)
@@ -169,7 +169,7 @@ Position the artifacts for what comes next:
 
 #### Write the pipeline-handoff block to the project `CLAUDE.md`
 
-Downstream skills do not know this skill ran. In particular **`/cpm:epics` has no awareness of the lifecycle ordering** — left alone it will author feature epics that each scope component extraction to their own screens, and the UI foundation gets retrofitted *after* (the exact trap `mockup-to-blade`'s lifecycle warns against). Since `CLAUDE.md` is always in context when any skill runs, leave the standing guidance there.
+Downstream skills do not know this skill ran. In particular **`/cpm-next:plan` has no awareness of the lifecycle ordering** — left alone it will author feature epics that each scope component extraction to their own screens, and the UI foundation gets retrofitted *after* (the exact trap `mockup-to-blade`'s lifecycle warns against). Since `CLAUDE.md` is always in context when any skill runs, leave the standing guidance there.
 
 Write (or update) a **managed, marker-delimited block** in the project's root `CLAUDE.md` — idempotent, so re-running this skill replaces the block rather than duplicating it. If the markers already exist, replace everything between them; otherwise append the block. Fold any pre-existing unmanaged equivalent instruction into the block so the guidance lives in one place.
 
@@ -185,7 +185,7 @@ Write (or update) a **managed, marker-delimited block** in the project's root `C
 - **`bespoke` rows → `mockup-to-blade`.** Fidelity = shared *markup*: presentational components with **verbatim classes**, one global stylesheet, tokens/contracts/copy locked separately, parity + coverage gates. **Never re-skin page by page.** *(This verbatim / never-re-skin rule applies to bespoke rows only.)*
 - **`filament` rows → `mockup-to-filament`.** Fidelity = shared *theme, not markup*: configure native Filament constructs and carry the mockup's look through one theme; the mockup markup is throwaway and `fi-*` is never hand-extracted.
 
-**Epic ordering (`/cpm:epics`)** — front-load the substrate foundation **before** any feature epic: for bespoke surfaces, run `mockup-to-blade` Steps 1–4 (decompose → extract the *whole* component set → lock tokens/contracts/copy → route-render gate); for Filament surfaces, run `mockup-to-filament`'s Phase 0 (theme + parity-deltas + `mk-custom` surfaces). Feature epics consume that gated/themed substrate; they must not re-extract components or re-theme per screen. Do not retrofit the foundation after feature epics are written.
+**Epic ordering (`/cpm-next:plan`)** — front-load the substrate foundation **before** any feature epic: for bespoke surfaces, run `mockup-to-blade` Steps 1–4 (decompose → extract the *whole* component set → lock tokens/contracts/copy → route-render gate); for Filament surfaces, run `mockup-to-filament`'s Phase 0 (theme + parity-deltas + `mk-custom` surfaces). Feature epics consume that gated/themed substrate; they must not re-extract components or re-theme per screen. Do not retrofit the foundation after feature epics are written.
 <!-- brief-to-mockups:end -->
 ```
 

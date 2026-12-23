@@ -1,6 +1,6 @@
-# cpm:spec output template
+# cpm spec output template
 
-Emit the specification with **exactly** these section headings, in this order. Downstream `cpm:epics` keys off the headings, the MoSCoW labels, the test tag table columns, and the `R{N}` requirement labelling — paraphrasing breaks the contract.
+Emit the specification with **exactly** these section headings, in this order. Downstream `cpm-next:plan` keys off the headings, the MoSCoW labels, the test tag table columns, and the `R{N}` requirement labelling — paraphrasing breaks the contract.
 
 The bracketed `{...}` items are placeholders to fill in. Anything in plain prose is the cpm contract — keep it verbatim unless this template explicitly marks it variable.
 
@@ -105,18 +105,18 @@ Test approach tags used in this spec:
 
 {What testing infrastructure the refactor needs that doesn't already exist. For SOLID refactors this is usually "None required" — existing unit/integration tests cover it. Flag if the refactor needs a Pest browser test for JS-in-template extraction (often the case).}
 
-{Items listed here become stories in cpm:epics.}
+{Items listed here become stories in cpm-next:plan.}
 
 ### Unit Testing
 
-Unit testing of individual components is handled at the `cpm:do` task level — each story's acceptance criteria drive test coverage during implementation.
+Unit testing of individual components is handled at the `cpm-next:do` story level — each story's acceptance criteria drive test coverage during implementation.
 ```
 
 ## Filling notes (not part of the template)
 
 - **Title** should describe the *outcome*, not the activity. "Note model debt remediation" beats "SOLID refactor of Note.php".
 - **R-label slugs** travel with the requirement through epics and tasks. Pick something that's still readable two weeks later: `R3 (extract NoteFileCleaner)` is better than `R3 (refactor model)`.
-- **Citations** belong inside the requirement text, not in a separate "see also" list. The point of cpm:spec is that one document is enough context for a story-writer; pulling out citations into a footnotes section makes the reader page-flip.
+- **Citations** belong inside the requirement text, not in a separate "see also" list. The point of the spec is that one document is enough context for a story-writer; pulling out citations into a footnotes section makes the reader page-flip.
 - **Acceptance criteria** are the contract. Write them as observable post-conditions ("X file exists with Y method" / "Z controller consumes W via constructor injection"), not as activities ("refactor X"). The test verifies the post-condition.
 - **Don't pad ADs.** If a Must-Have is purely mechanical (e.g. R7 narrowing `$fillable`), it doesn't need an AD — the requirement text already describes the choice. ADs are for *non-trivial* shape decisions.
 - **No "Architecture Decisions" section is fine** if every Must-Have is mechanical. Omit the section rather than padding.

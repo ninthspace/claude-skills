@@ -1,7 +1,7 @@
 # Nova → Filament migration spec — output template
 
 Emit the migration specification with **exactly** these section headings, in this order. This is the
-cpm spec contract (the same one `cpm:spec` and `solid-spec` emit): downstream `cpm:epics` keys off the
+cpm spec contract (the same one `solid-spec` emits): downstream `cpm-next:plan` keys off the
 headings, the MoSCoW labels, the `R{N}` requirement labelling, and the Acceptance Criteria Coverage
 table columns — paraphrasing breaks the contract. **Do not fork it.** The only additions this skill
 makes to the base contract are (a) the version-stamped header lines, (b) the `[rebuild]` tag in the tag
@@ -93,7 +93,7 @@ lenses map to Filament pages, panel/provider structure. Aim for 3-7.}
 ### Migration Sequencing
 
 {The proposed migration order (FR9). List resources/primitives in dependency order — those with no
-outbound relationships first, then dependents — so downstream `cpm:epics` inherits a sensible sequence.
+outbound relationships first, then dependents — so downstream `cpm-next:plan` inherits a sensible sequence.
 State the ordering rule used (e.g. "topological by BelongsTo/relationship edges; standalone resources
 first").}
 
@@ -142,11 +142,11 @@ pivot data. Each becomes a candidate integration test.}
 ### Test Infrastructure
 
 {Testing infrastructure the migration needs that doesn't already exist. Items listed here become
-stories in cpm:epics.}
+stories in cpm-next:plan.}
 
 ### Unit Testing
 
-Unit testing of individual components is handled at the `cpm:do` task level — each story's acceptance
+Unit testing of individual components is handled at the `cpm-next:do` story level — each story's acceptance
 criteria drive test coverage during implementation.
 ```
 

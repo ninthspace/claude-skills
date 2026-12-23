@@ -83,4 +83,4 @@ None required.
 
 ### Unit Testing
 
-Handled at the cpm:do task level.
+Handled at the cpm-next:do story level.
