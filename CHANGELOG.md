@@ -6,6 +6,11 @@ All notable changes to `claude-skills` are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`pi-check`** skill — checks whether a Claude Code skill or plugin will work in the pi coding
+  agent, and what it would take if not. Read-only.
+
 ## [1.4.0] — 2026-12-23
 
 Adds `natural-voice` (which replaces `de-ai-copy`) and `herd-worktree`, and applies a prompt audit
